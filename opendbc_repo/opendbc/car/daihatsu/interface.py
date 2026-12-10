@@ -2,18 +2,22 @@
 from opendbc.car import get_safety_config, structs
 from opendbc.car.daihatsu.carcontroller import CarController
 from opendbc.car.daihatsu.carstate import CarState
+from opendbc.car.daihatsu.radar_interface import RadarInterface
 from opendbc.car.interfaces import CarInterfaceBase
 
 
 class CarInterface(CarInterfaceBase):
   CarState = CarState
   CarController = CarController
+  RadarInterface = RadarInterface
 
   @staticmethod
   def _get_params(ret: structs.CarParams, candidate, fingerprint, car_fw, experimental_long, docs) -> structs.CarParams:
     ret.brand = "daihatsu"
     ret.safetyConfigs = [get_safety_config(structs.CarParams.SafetyModel.daihatsu)]
-    ret.radarUnavailable = True
+    # Town Ace (Fred 2026-12-10): nanoradar MR76 on panda bus 1, decoded with mr76.dbc (radar_interface.py).
+    # Without the radar connected, radard reports a radar fault.
+    ret.radarUnavailable = False
 
     # Control output is still gated, but no longer by dashcamOnly: carcontroller
     # sends nothing, safety_daihatsu.h rejects every TX, and cruiseState is not

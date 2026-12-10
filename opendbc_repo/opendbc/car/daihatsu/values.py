@@ -37,7 +37,8 @@ class DaihatsuCarSpecs(CarSpecs):
 
 @dataclass
 class DaihatsuPlatformConfig(PlatformConfig):
-  dbc_dict: DbcDict = field(default_factory=lambda: {Bus.pt: 'toyota_townace'})  # Town Ace verified DBC (lowcostPedal repo)
+  # Town Ace verified DBC (lowcostPedal repo); radar: nanoradar MR76 on bus 1 (mr76Analysis repo)
+  dbc_dict: DbcDict = field(default_factory=lambda: {Bus.pt: 'toyota_townace', Bus.radar: 'mr76'})
 
 
 class CAR(Platforms):
