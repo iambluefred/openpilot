@@ -7,6 +7,7 @@ CM_ "  TRANSMISSION.GEAR now covers all of byte 1 (R N D 2 L), PARK added (byte 
 CM_ "  HANDBRAKE.HANDBRAKE_ENGAGED moved to byte 0 bit 0 (the old one sat on the checksum).";
 CM_ "  WHEEL_SPEED_CLEAN.WHEELSPEED moved to bytes 5-6 (the old 13-bit field overflowed).";
 CM_ "  MSG_199 renamed SPEED_2 with the speed in bytes 3-4.";
+CM_ "  WHEEL_SPEED_CLEAN.ACCEL (byte 4) and AEB_STATE (byte 1) added 2026-12-07 from blueAebTest recordings.";
 CM_ "Frame checksum is the Toyota scheme (file name starts with toyota_ so opendbc uses it).";
 CM_ "MSG_xxx entries are not decoded. Scales not marked verified are still Ativa values.";
 
@@ -208,6 +209,8 @@ BO_ 529 PEDAL_PIVOT: 8 INTERCEPTOR
 BO_ 608 WHEEL_SPEED_CLEAN: 8 XXX
  SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
  SG_ WHEELSPEED : 47|16@0+ (0.0102,0) [0|668] "km/h" XXX
+ SG_ ACCEL : 39|8@0- (0.0184,0) [-2.36|2.34] "m/s^2" XXX
+ SG_ AEB_STATE : 15|8@0+ (1,0) [0|255] "" XXX
 
 BO_ 609 MSG_261: 8 XXX
  SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
@@ -234,7 +237,7 @@ BO_ 625 ACC_BRAKE: 8 XXX
  SG_ AEB_REQ3 : 9|1@0+ (1,0) [0|1] "" XXX
  SG_ PUMP_REACTION2 : 31|8@0- (0.1,0) [0|16777215] "" XXX
  SG_ PUMP_REACTION1 : 35|4@0+ (0.1,0) [0|1] "" XXX
- SG_ AEB_1019 : 7|10@0+ (1,0) [0|255] "" XXX
+ SG_ AEB_1019 : 7|10@0+ (1,0) [0|1023] "" XXX
  SG_ CRUISE_STANDSTILL : 12|1@0+ (1,0) [0|1] "" XXX
 
 BO_ 627 ACC_CMD_HUD: 8 XXX
@@ -425,6 +428,11 @@ BO_ 1447 PEDAL_DEBUG: 8 INTERCEPTOR
  SG_ COUNTER : 51|4@0+ (1,0) [0|15] "" XXX
  SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
 
+BO_ 1710 BLUE_AEB_TEST: 8 INTERCEPTOR
+ SG_ STATE : 7|8@0+ (1,0) [0|1] "" XXX
+ SG_ AEB_1019_ECHO : 15|16@0+ (1,0) [0|1023] "" XXX
+ SG_ SIGNATURE : 31|8@0+ (1,0) [0|255] "" XXX
+
 
 CM_ SG_ 161 SPEED "verified, km/h, same raw value as BUTTONS.UI_SPEED (dash)";
 CM_ SG_ 161 BRAKE_ENGAGED "verified 2026-11-17: 1 = brake pedal pressed";
@@ -434,6 +442,8 @@ CM_ SG_ 524 PARK "verified 2026-11-17: 1 = lever in P";
 CM_ SG_ 524 GEAR_ACTUAL "NOT verified: 1 in D/2/L, 0 in P/R/N while parked, 2-4 while driving; looks like the gearbox gear";
 CM_ SG_ 900 HANDBRAKE_ENGAGED "verified 2026-11-17: 1 = handbrake pulled";
 CM_ SG_ 608 WHEELSPEED "km/h, tracks BRAKE.SPEED about 2% lower; scale from the capture, not calibrated";
+CM_ SG_ 608 ACCEL "verified 2026-12-07: longitudinal acceleration, signed, + = speeding up. Fit against d(WHEELSPEED)/dt over 7 Town Ace recordings (1415 points, above 1 km/h): 0.0184 m/s^2 per count (0.0175-0.0188 per file), r = 0.96. Lags the wheel-speed slope by about one frame (48 ms), so probably computed by the ABS from wheel speed, not a G sensor. Scale inherits WHEELSPEED's uncalibrated scale. AEB stop: about -120 (-2.2 m/s^2)";
+CM_ SG_ 608 AEB_STATE "verified 2026-12-07: 0x24 while the AEB brake request (0x271 AEB_REQ1-3 + AEB_1019) is on, set about 50 ms after the request, 0x00 again about 50 ms after it ends; 0x20 seen once, for about 6 s, after a 0.2 s request while the brake pedal was pressed. Stayed 0x00 for the bukapilot ACC brake request (no brake)";
 CM_ SG_ 409 SPEED "km/h, tracks BRAKE.SPEED about 2-3% lower; scale from the capture, not calibrated";
 CM_ SG_ 398 APPS_1 "verified 2026-11-17: accelerator pedal position 0-100 % (raw 0-6400), engine off and running";
 CM_ SG_ 398 APPS_3 "verified 2026-11-24 (Fred, against the tachometer): engine speed, raw = rpm (1:1); 0 with the engine off";
@@ -478,6 +488,7 @@ CM_ SG_ 1447 CHECKSUM "Toyota: (sum of bytes 0-6 + 0x05 + 0xA7 + 8) & 0xFF";
 VAL_ 627 FOLLOW_DISTANCE 2 "1bar" 1 "2bar" 0 "3bar" ;
 VAL_ 513 STATE 5 "FAULT_TIMEOUT" 4 "FAULT_STARTUP" 3 "FAULT_SCE" 2 "FAULT_SEND" 1 "FAULT_BAD_CHECKSUM" 0 "NO_FAULT" ;
 VAL_ 524 GEAR 128 "R" 64 "N" 32 "D" 16 "2" 8 "L" 4 "P" 0 "NONE" ;
+VAL_ 608 AEB_STATE 36 "AEB_BRAKE" 32 "AEB_INTERRUPTED" 0 "NONE" ;
 
 CM_ BO_ 8 "not seen in the Gran Max capture";
 CM_ BO_ 51 "not seen in the Gran Max capture";
@@ -510,9 +521,16 @@ CM_ BO_ 529 "Arduino pedal board (pedal.ino), CAN_ID_OUT 0x211, ADC A0/A1, 10.0 
 CM_ BO_ 608 "dynamic, 48.0 ms (21 Hz), 3183 frames, checksum=toyota";
 CM_ BO_ 609 "dynamic, 48.0 ms (21 Hz), 3183 frames, checksum=toyota";
 CM_ BO_ 624 "static, 50.0 ms (20 Hz), 3056 frames, checksum=toyota";
-CM_ BO_ 625 "dynamic, 50.0 ms (20 Hz), 3056 frames, checksum=toyota";
+CM_ BO_ 625 "dynamic, 50.0 ms (20 Hz), 3056 frames, checksum=toyota. AEB brake verified 2026-12-06 (car parked, camera unplugged, blueCanView sending all 7 camera IDs): brakes only with AEB_REQ1, AEB_REQ2, AEB_REQ3 all 1, AEB_1019 not 0, and LKAS_HUD AEB_ALARM or AEB_BRAKE 1; BRAKE_REQ + MAGNITUDE + PUMP_REACTION with SET_ME_1_WHEN_ENGAGE did not brake while parked";
+CM_ SG_ 625 AEB_REQ1 "verified 2026-12-06: needed for AEB brake (with AEB_REQ2, AEB_REQ3, AEB_1019 and LKAS_HUD AEB_ALARM or AEB_BRAKE)";
+CM_ SG_ 625 AEB_REQ2 "verified 2026-12-06: needed for AEB brake";
+CM_ SG_ 625 AEB_REQ3 "verified 2026-12-06: needed for AEB brake";
+CM_ SG_ 625 AEB_1019 "verified 2026-12-06: AEB brake needs it not 0; 32 and 768 both braked while parked. 2026-12-07, creeping 4-6 km/h in D: 1 and 32 both stopped the car at about 2.0 m/s^2 (WHEEL_SPEED_CLEAN.ACCEL about -120), so the force does not follow this value (1 and 32 only, one run each; negative values if signed not tested)";
+CM_ SG_ 625 MAGNITUDE "not verified; with BRAKE_REQ, pump and SET_ME_1_WHEN_ENGAGE it did not brake while parked (2026-12-06)";
 CM_ BO_ 627 "static, 50.0 ms (20 Hz), 3056 frames, checksum=toyota";
 CM_ BO_ 628 "static, 50.0 ms (20 Hz), 3056 frames, checksum=toyota";
+CM_ SG_ 628 AEB_ALARM "verified 2026-12-06: with the 0x271 AEB request, this bit alone lets the car brake; the meter makes no sound";
+CM_ SG_ 628 AEB_BRAKE "verified 2026-12-06: with the 0x271 AEB request, this bit alone lets the car brake and the meter sounds the alarm";
 CM_ BO_ 736 "static, 60.0 ms (17 Hz), 2544 frames, checksum=toyota";
 CM_ BO_ 752 "dynamic, 65.5 ms (15 Hz), 2331 frames, checksum=toyota";
 CM_ BO_ 834 "not seen in the Gran Max capture";
@@ -547,6 +565,7 @@ CM_ BO_ 1245 "static, 999.4 ms (1 Hz), 153 frames, checksum=none";
 CM_ BO_ 1247 "static, 983.2 ms (1 Hz), 156 frames, checksum=none";
 CM_ BO_ 1248 "static, 1000.1 ms (1 Hz), 153 frames, checksum=none";
 CM_ BO_ 1267 "static, 960.1 ms (1 Hz), 159 frames, checksum=none";
+CM_ BO_ 1710 "NOT from the car: blueAebTest's own status marker on unused 0x6AE, ~20 Hz, no checksum. STATE 1=brake ON/0=OFF, AEB_1019_ECHO = the value sent, SIGNATURE=0xAE";
 CM_ BO_ 1271 "static, 1001.1 ms (1 Hz), 153 frames, checksum=none";
 CM_ BO_ 1312 "dynamic, 1000.0 ms (1 Hz), 153 frames, checksum=none";
 CM_ BO_ 1408 "static, 1532.0 ms (1 Hz), 100 frames, checksum=none";
