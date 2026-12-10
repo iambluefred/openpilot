@@ -8,6 +8,7 @@ CM_ "  HANDBRAKE.HANDBRAKE_ENGAGED moved to byte 0 bit 0 (the old one sat on the
 CM_ "  WHEEL_SPEED_CLEAN.WHEELSPEED moved to bytes 5-6 (the old 13-bit field overflowed).";
 CM_ "  MSG_199 renamed SPEED_2 with the speed in bytes 3-4.";
 CM_ "  WHEEL_SPEED_CLEAN.ACCEL (byte 4) and AEB_STATE (byte 1) added 2026-12-07 from blueAebTest recordings.";
+CM_ "  0x200 GAS_COMMAND and 0x201 GAS_SENSOR (Toyota template, never seen on the Town Ace) removed 2026-12-10: 0x200/0x201 are the MR76 radar config/state (mr76.dbc, CAN1).";
 CM_ "Frame checksum is the Toyota scheme (file name starts with toyota_ so opendbc uses it).";
 CM_ "MSG_xxx entries are not decoded. Scales not marked verified are still Ativa values.";
 
@@ -141,18 +142,6 @@ BO_ 464 STEERING_LKAS: 8 XXX
 
 BO_ 496 MSG_1F0: 5 XXX
  SG_ CHECKSUM : 39|8@0+ (1,0) [0|255] "" XXX
-
-BO_ 512 GAS_COMMAND: 8 SAFETY
- SG_ GAS_COMMAND : 7|16@0+ (1,0) [0|1] "" ACTUATOR
- SG_ GAS_COMMAND2 : 23|16@0+ (1,0) [0|1] "" ACTUATOR
- SG_ ENABLE : 40|1@0+ (1,0) [0|1] "" ACTUATOR
- SG_ COUNTER_PEDAL : 51|4@0+ (1,0) [0|15] "" ACTUATOR
- SG_ CHECKSUM_PEDAL : 63|8@0+ (1,0) [0|255] "" ACTUATOR
-
-BO_ 513 GAS_SENSOR: 6 ACTUATOR
- SG_ STATE : 35|4@0+ (1,0) [0|15] "" SAFETY
- SG_ INTERCEPTOR_GAS : 7|16@0+ (0.0007,-0.342) [0|1] "" SAFETY
- SG_ INTERCEPTOR_GAS2 : 23|16@0+ (0.0007,-0.691) [0|1] "" SAFETY
 
 BO_ 514 TORQUE_COMMAND: 8 SAFETY
  SG_ INTERCEPTOR_MAIN_TORQUE : 7|16@0+ (1,0) [0|1] "" ACTUATOR
@@ -486,7 +475,6 @@ CM_ SG_ 1447 EVENT_SEQ "+1 when the state at the end of a loop() differs from th
 CM_ SG_ 1447 COUNTER "0..15, +1 every frame";
 CM_ SG_ 1447 CHECKSUM "Toyota: (sum of bytes 0-6 + 0x05 + 0xA7 + 8) & 0xFF";
 VAL_ 627 FOLLOW_DISTANCE 2 "1bar" 1 "2bar" 0 "3bar" ;
-VAL_ 513 STATE 5 "FAULT_TIMEOUT" 4 "FAULT_STARTUP" 3 "FAULT_SCE" 2 "FAULT_SEND" 1 "FAULT_BAD_CHECKSUM" 0 "NO_FAULT" ;
 VAL_ 524 GEAR 128 "R" 64 "N" 32 "D" 16 "2" 8 "L" 4 "P" 0 "NONE" ;
 VAL_ 608 AEB_STATE 36 "AEB_BRAKE" 32 "AEB_INTERRUPTED" 0 "NONE" ;
 
@@ -509,8 +497,6 @@ CM_ BO_ 429 "dynamic, 20.0 ms (50 Hz), 7645 frames, checksum=toyota";
 CM_ BO_ 448 "dynamic, 24.0 ms (42 Hz), 6369 frames, checksum=toyota";
 CM_ BO_ 464 "static, 25.0 ms (40 Hz), 6111 frames, checksum=toyota";
 CM_ BO_ 496 "dynamic, 30.0 ms (33 Hz), 5092 frames, checksum=toyota";
-CM_ BO_ 512 "not seen in the Gran Max capture";
-CM_ BO_ 513 "not seen in the Gran Max capture";
 CM_ BO_ 514 "not seen in the Gran Max capture";
 CM_ BO_ 516 "dynamic, 30.0 ms (33 Hz), 5091 frames, checksum=toyota";
 CM_ BO_ 519 "not seen in the Gran Max capture";
