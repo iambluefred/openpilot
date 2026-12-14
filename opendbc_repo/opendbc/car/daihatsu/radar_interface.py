@@ -25,8 +25,11 @@ OBJ_STATUS = 0x60A
 OBJ_GENERAL = 0x60B
 
 RADAR_TIMEOUT_S = 0.5      # MR76 cycle is 60 ms
-# Radar to front bumper, m, subtracted from DistLong. NOT measured on the Town Ace yet.
-RADAR_TO_BUMPER = 0.0
+# radard assumes the radar sits RADAR_TO_CAMERA = 1.52 m ahead of the device. On the Town Ace the MR76 is
+# 0.55 m ahead of the C3X, both on the centre line (Fred, 2026-12-14), so shift DistLong by
+# 1.52 - 0.55 = 0.97 m to put the points in the frame radard expects. MR76 centre is 0.63 m above ground.
+RADAR_TO_DEVICE = 0.55
+RADAR_OFFSET = 1.52 - RADAR_TO_DEVICE      # 0.97 m, subtracted from DistLong
 # MR76 DistLat sign vs openpilot yRel (left positive). -1 follows the radar add-on that runs the MR76 on
 # other cars; mr76.dbc's comment (from the manual) says y = left. NOT verified on the Town Ace: check with
 # an object on a known side before trusting it.
@@ -120,7 +123,7 @@ class RadarInterface(RadarInterfaceBase):
       tid = int(o["ObjID"])
       pt = RadarData.RadarPoint()
       pt.trackId = tid
-      pt.dRel = o["DistLong"] - RADAR_TO_BUMPER
+      pt.dRel = o["DistLong"] - RADAR_OFFSET
       pt.yRel = LAT_SIGN * o["DistLat"]
       pt.vRel = o["VrelLong"]
       pt.yvRel = LAT_SIGN * o["VrelLat"]
