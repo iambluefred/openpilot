@@ -89,18 +89,18 @@ class RadarInterface(RadarInterfaceBase):
 
     for nanos, frames in can_packets:
       self.now_ns = nanos
-      for c in frames:
-        if c.src != RADAR_BUS or len(c.dat) < 8:
+      for address, dat, src in frames:   # card passes plain (address, dat, src) tuples
+        if src != RADAR_BUS or len(dat) < 8:
           continue
-        if c.address == OBJ_STATUS:
+        if address == OBJ_STATUS:
           if self.cycle:            # header of the next cycle came before all objects: keep what arrived
             self._finish_cycle()
-          self.expected = int(self._decode(OBJ_STATUS, c.dat)["NofObjects"])
+          self.expected = int(self._decode(OBJ_STATUS, dat)["NofObjects"])
           self.last_header_ns = nanos
           if self.expected == 0:
             self._finish_cycle()
-        elif c.address == OBJ_GENERAL and self.last_header_ns:
-          self.cycle.append(self._decode(OBJ_GENERAL, c.dat))
+        elif address == OBJ_GENERAL and self.last_header_ns:
+          self.cycle.append(self._decode(OBJ_GENERAL, dat))
           if len(self.cycle) >= self.expected:
             self._finish_cycle()
 
