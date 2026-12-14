@@ -1,0 +1,417 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: MR76_GATEWAY XXX
+
+BO_ 576 GW_TRACK_0: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 577 GW_TRACK_1: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 578 GW_TRACK_2: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 579 GW_TRACK_3: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 580 GW_TRACK_4: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 581 GW_TRACK_5: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 582 GW_TRACK_6: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 583 GW_TRACK_7: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 584 GW_TRACK_8: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 585 GW_TRACK_9: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 586 GW_TRACK_10: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 587 GW_TRACK_11: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 588 GW_TRACK_12: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 589 GW_TRACK_13: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 590 GW_TRACK_14: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 591 GW_TRACK_15: 8 MR76_GATEWAY
+ SG_ LONG_DIST : 7|13@0+ (0.04,0) [0|327.64] "m" XXX
+ SG_ LAT_DIST : 10|11@0- (0.04,0) [-40.96|40.92] "m" XXX
+ SG_ REL_SPEED : 31|12@0- (0.025,0) [-51.2|51.175] "m/s" XXX
+ SG_ VALID : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ NEW_TRACK : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ STATIONARY : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ IN_PATH : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ SCORE : 46|7@0+ (1,0) [0|100] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 592 GW_STATUS: 8 MR76_GATEWAY
+ SG_ STATE : 7|8@0+ (1,0) [0|3] "" XXX
+ SG_ FAULT_MR76_TIMEOUT : 8|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT_MR76_ERROR : 9|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT_SPEED_TIMEOUT : 10|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT_STEER_TIMEOUT : 11|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT_CAN1_BUSOFF : 12|1@0+ (1,0) [0|1] "" XXX
+ SG_ FAULT_CAN2_BUSOFF : 13|1@0+ (1,0) [0|1] "" XXX
+ SG_ PARAM_CRC_BAD : 14|1@0+ (1,0) [0|1] "" XXX
+ SG_ MR76_OBJECTS : 23|8@0+ (1,0) [0|255] "" XXX
+ SG_ SLOTS_USED : 31|8@0+ (1,0) [0|16] "" XXX
+ SG_ FAULT_COUNT : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FW_VERSION : 47|8@0+ (1,0) [0|255] "" XXX
+ SG_ COUNTER : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+CM_ "mr76Gateway output (github.com/iambluefred/mr76Gateway, docs/design.html). STM32F413 board reads the MR76 radar and the Town Ace body CAN and sends 16 fixed track slots plus a status frame on the C3X radar bus. File name must start with toyota_ so opendbc applies the Toyota checksum (sum of address bytes + length + data[0..6], & 0xFF). Slots: one MR76 cycle (60 ms, 16.7 Hz), 0x240..0x24F in order, 0x24F last. Status: every 100 ms (10 Hz), normal or fault.";
+CM_ BO_ 576 "Track slot 0. A target stays in the same slot while it exists.";
+CM_ BO_ 577 "Track slot 1. A target stays in the same slot while it exists.";
+CM_ BO_ 578 "Track slot 2. A target stays in the same slot while it exists.";
+CM_ BO_ 579 "Track slot 3. A target stays in the same slot while it exists.";
+CM_ BO_ 580 "Track slot 4. A target stays in the same slot while it exists.";
+CM_ BO_ 581 "Track slot 5. A target stays in the same slot while it exists.";
+CM_ BO_ 582 "Track slot 6. A target stays in the same slot while it exists.";
+CM_ BO_ 583 "Track slot 7. A target stays in the same slot while it exists.";
+CM_ BO_ 584 "Track slot 8. A target stays in the same slot while it exists.";
+CM_ BO_ 585 "Track slot 9. A target stays in the same slot while it exists.";
+CM_ BO_ 586 "Track slot 10. A target stays in the same slot while it exists.";
+CM_ BO_ 587 "Track slot 11. A target stays in the same slot while it exists.";
+CM_ BO_ 588 "Track slot 12. A target stays in the same slot while it exists.";
+CM_ BO_ 589 "Track slot 13. A target stays in the same slot while it exists.";
+CM_ BO_ 590 "Track slot 14. A target stays in the same slot while it exists.";
+CM_ BO_ 591 "Track slot 15. A target stays in the same slot while it exists.";
+CM_ SG_ 576 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 576 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 576 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 576 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 576 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 576 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 576 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 576 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 576 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 576 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 577 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 577 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 577 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 577 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 577 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 577 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 577 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 577 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 577 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 577 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 578 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 578 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 578 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 578 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 578 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 578 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 578 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 578 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 578 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 578 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 579 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 579 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 579 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 579 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 579 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 579 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 579 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 579 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 579 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 579 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 580 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 580 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 580 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 580 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 580 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 580 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 580 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 580 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 580 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 580 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 581 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 581 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 581 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 581 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 581 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 581 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 581 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 581 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 581 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 581 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 582 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 582 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 582 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 582 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 582 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 582 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 582 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 582 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 582 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 582 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 583 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 583 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 583 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 583 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 583 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 583 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 583 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 583 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 583 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 583 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 584 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 584 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 584 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 584 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 584 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 584 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 584 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 584 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 584 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 584 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 585 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 585 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 585 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 585 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 585 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 585 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 585 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 585 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 585 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 585 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 586 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 586 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 586 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 586 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 586 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 586 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 586 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 586 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 586 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 586 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 587 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 587 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 587 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 587 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 587 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 587 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 587 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 587 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 587 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 587 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 588 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 588 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 588 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 588 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 588 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 588 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 588 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 588 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 588 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 588 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 589 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 589 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 589 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 589 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 589 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 589 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 589 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 589 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 589 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 589 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 590 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 590 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 590 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 590 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 590 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 590 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 590 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 590 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 590 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 590 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ SG_ 591 LONG_DIST "Distance ahead, already corrected for the mounting offset (MR76 DistLong - 0.97 m), same frame as Toyota LONG_DIST. Raw 8191 (327.64 m) = empty slot; also sent in every slot while FAULT = 1.";
+CM_ SG_ 591 LAT_DIST "Lateral distance, openpilot frame: LEFT IS POSITIVE (use as yRel directly, no sign flip).";
+CM_ SG_ 591 REL_SPEED "Longitudinal relative speed, negative = closing.";
+CM_ SG_ 591 VALID "1 = measured this cycle; 0 = coasted (target missing up to 2 cycles, position predicted).";
+CM_ SG_ 591 NEW_TRACK "1 = new target in this slot (first cycle, MR76 ObjID reused with a jump > 3 m, or first cycle after fault recovery). Give it a new trackId.";
+CM_ SG_ 591 STATIONARY "1 = absolute speed (ego speed + REL_SPEED) near zero. In-path stationary targets are never dropped.";
+CM_ SG_ 591 IN_PATH "1 = within 1.8 m of the path predicted from speed and steering angle.";
+CM_ SG_ 591 FAULT "1 = gateway fault (MR76, speed or steering missing, bus-off). Slot data is empty. Cause in GW_STATUS. Report radarFault.";
+CM_ SG_ 591 SCORE "Confidence 0-100: +10 per consecutive cycle, bonus when IN_PATH.";
+CM_ SG_ 591 COUNTER "+1 per frame of this ID, wraps at 15.";
+CM_ BO_ 592 "Gateway status, every 100 ms (10 Hz) in every state.";
+CM_ SG_ 592 STATE "0 starting (no output until 5 s good), 1 ok, 2 fault (recovering after 5 s good), 3 waiting to enter DFU (P only).";
+CM_ SG_ 592 PARAM_CRC_BAD "Flash parameters failed CRC, built-in defaults in use. Flag only, not a fault.";
+CM_ SG_ 592 MR76_OBJECTS "Objects in the last MR76 cycle (0x60A NofObjects).";
+CM_ SG_ 592 SLOTS_USED "Slots holding a target (0-16).";
+CM_ SG_ 592 FAULT_COUNT "Faults since power-on, saturates at 255.";
+CM_ SG_ 592 FW_VERSION "High nibble major, low nibble minor (0x10 = v1.0).";
+VAL_ 592 STATE 3 "DFU_PENDING" 2 "FAULT" 1 "OK" 0 "STARTING" ;

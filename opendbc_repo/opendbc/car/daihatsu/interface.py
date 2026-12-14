@@ -15,8 +15,8 @@ class CarInterface(CarInterfaceBase):
   def _get_params(ret: structs.CarParams, candidate, fingerprint, car_fw, experimental_long, docs) -> structs.CarParams:
     ret.brand = "daihatsu"
     ret.safetyConfigs = [get_safety_config(structs.CarParams.SafetyModel.daihatsu)]
-    # Town Ace (Fred 2026-12-10): nanoradar MR76 on panda bus 1, decoded with mr76.dbc (radar_interface.py).
-    # Without the radar connected, radard reports a radar fault.
+    # Town Ace: mr76Gateway board on panda bus 1 (0x240..0x250, toyota_mr76_gateway.dbc, radar_interface.py).
+    # Without the gateway connected, or while it reports a fault, radard reports a radar fault.
     ret.radarUnavailable = False
 
     # Control output is still gated, but no longer by dashcamOnly: carcontroller

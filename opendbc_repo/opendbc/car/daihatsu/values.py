@@ -37,8 +37,9 @@ class DaihatsuCarSpecs(CarSpecs):
 
 @dataclass
 class DaihatsuPlatformConfig(PlatformConfig):
-  # Town Ace verified DBC (lowcostPedal repo); radar: nanoradar MR76 on bus 1 (mr76Analysis repo)
-  dbc_dict: DbcDict = field(default_factory=lambda: {Bus.pt: 'toyota_townace', Bus.radar: 'mr76'})
+  # Town Ace verified DBC (lowcostPedal repo); radar: mr76Gateway board on bus 1 (mr76Gateway repo), which reads
+  # the nanoradar MR76 and sends 16 Toyota-style track slots
+  dbc_dict: DbcDict = field(default_factory=lambda: {Bus.pt: 'toyota_townace', Bus.radar: 'toyota_mr76_gateway'})
 
 
 class CAR(Platforms):
