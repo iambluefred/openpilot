@@ -39,7 +39,8 @@ void ModelRenderer::draw(QPainter &painter, const QRect &surface_rect) {
   drawLaneLines(painter);
   drawPath(painter, model, surface_rect.height());
 
-  if (longitudinal_control && sm.alive("radarState")) {
+  // Town Ace (Fred 2026-12-15): draw the lead chevrons without openpilot longitudinal too
+  if (sm.alive("radarState")) {
     update_leads(radar_state, model.getPosition());
     const auto &lead_two = radar_state.getLeadTwo();
     if (lead_one.getStatus()) {
@@ -67,18 +68,25 @@ void ModelRenderer::drawRadarVisionPanel(QPainter &painter, const cereal::RadarS
   const bool radar_lead = radar_alive && !radar_fault && lead.getStatus() && lead.getRadar();
 
   bool vision_lead = false;
-  float vision_d = 0.f;
+  float vision_d = 0.f, vision_vrel = 0.f;
   const auto &leads_v3 = model.getLeadsV3();
   if (leads_v3.size() > 0 && leads_v3[0].getProb() > 0.5 && leads_v3[0].getX().size() > 0) {
     vision_lead = true;
-    vision_d = leads_v3[0].getX()[0];
+    // same reference as the radar: radard uses x - RADAR_TO_CAMERA (1.52 m) for vision leads, and the lead
+    // speed v is absolute, so subtract our own speed for the relative speed shown next to it
+    vision_d = leads_v3[0].getX()[0] - 1.52f;
+    if (leads_v3[0].getV().size() > 0) {
+      vision_vrel = leads_v3[0].getV()[0] - sm["carState"].getCarState().getVEgo();
+    }
   }
 
   QString radar_txt = !radar_alive ? "RADAR  --" : radar_fault ? "RADAR  FAULT"
                     : radar_lead ? QString("RADAR  %1 m  %2 km/h").arg(lead.getDRel(), 0, 'f', 1)
                                                                 .arg(lead.getVRel() * 3.6, 0, 'f', 0)
                                  : "RADAR  no lead";
-  QString vision_txt = vision_lead ? QString("CAMERA %1 m").arg(vision_d, 0, 'f', 1) : "CAMERA no lead";
+  QString vision_txt = vision_lead ? QString("CAMERA %1 m  %2 km/h").arg(vision_d, 0, 'f', 1)
+                                                                    .arg(vision_vrel * 3.6, 0, 'f', 0)
+                                    : "CAMERA no lead";
   QString diff_txt = (radar_lead && vision_lead) ? QString("DIFF   %1 m").arg(lead.getDRel() - vision_d, 0, 'f', 1)
                                                  : "DIFF   --";
 
@@ -264,10 +272,22 @@ void ModelRenderer::drawLead(QPainter &painter, const cereal::RadarState::LeadDa
   painter.setBrush(QColor(218, 202, 37, 255));
   painter.drawPolygon(glow, std::size(glow));
 
-  // chevron
+  // chevron, coloured by distance (Town Ace, Fred 2026-12-15): red < 15 m, yellow 15-30 m, green > 30 m
+  (void)fillAlpha;
+  const QColor dist_color = d_rel < 15.f ? QColor(230, 40, 40) : d_rel < 30.f ? QColor(255, 200, 0) : QColor(40, 200, 80);
   QPointF chevron[] = {{x + (sz * 1.25), y + sz}, {x, y}, {x - (sz * 1.25), y + sz}};
-  painter.setBrush(QColor(201, 34, 49, fillAlpha));
+  painter.setBrush(dist_color);
   painter.drawPolygon(chevron, std::size(chevron));
+
+  // distance label under the chevron
+  painter.save();
+  painter.setFont(InterFont(44, QFont::Bold));
+  const QRectF label(x - 150, y + sz + 8, 300, 56);
+  painter.setPen(QColor(0, 0, 0, 200));
+  painter.drawText(label.translated(2, 2), Qt::AlignHCenter | Qt::AlignTop, QString("%1 m").arg(d_rel, 0, 'f', 1));
+  painter.setPen(dist_color);
+  painter.drawText(label, Qt::AlignHCenter | Qt::AlignTop, QString("%1 m").arg(d_rel, 0, 'f', 1));
+  painter.restore();
 }
 
 // Projects a point in car to space to the corresponding point in full frame image space.
