@@ -1,5 +1,7 @@
 #include "selfdrive/ui/qt/onroad/model.h"
 
+#include "selfdrive/ui/qt/util.h"
+
 constexpr int CLIP_MARGIN = 500;
 constexpr float MIN_DRAW_DISTANCE = 10.0;
 constexpr float MAX_DRAW_DISTANCE = 100.0;
@@ -48,6 +50,54 @@ void ModelRenderer::draw(QPainter &painter, const QRect &surface_rect) {
     }
   }
 
+  painter.restore();
+
+  drawRadarVisionPanel(painter, radar_state, model, surface_rect);
+}
+
+// Town Ace (Fred 2026-12-15): radar (MR76 via mr76Gateway) and camera (model) lead distance side by side, so a
+// mismatch between the two shows on the road. Drawn whatever the longitudinal setting is (the chevrons above
+// only appear with openpilot longitudinal).
+void ModelRenderer::drawRadarVisionPanel(QPainter &painter, const cereal::RadarState::Reader &radar_state,
+                                         const cereal::ModelDataV2::Reader &model, const QRect &surface_rect) {
+  auto &sm = *(uiState()->sm);
+  const bool radar_alive = sm.alive("radarState");
+  const bool radar_fault = radar_alive && radar_state.getRadarErrors().getRadarFault();
+  const auto &lead = radar_state.getLeadOne();
+  const bool radar_lead = radar_alive && !radar_fault && lead.getStatus() && lead.getRadar();
+
+  bool vision_lead = false;
+  float vision_d = 0.f;
+  const auto &leads_v3 = model.getLeadsV3();
+  if (leads_v3.size() > 0 && leads_v3[0].getProb() > 0.5 && leads_v3[0].getX().size() > 0) {
+    vision_lead = true;
+    vision_d = leads_v3[0].getX()[0];
+  }
+
+  QString radar_txt = !radar_alive ? "RADAR  --" : radar_fault ? "RADAR  FAULT"
+                    : radar_lead ? QString("RADAR  %1 m  %2 km/h").arg(lead.getDRel(), 0, 'f', 1)
+                                                                .arg(lead.getVRel() * 3.6, 0, 'f', 0)
+                                 : "RADAR  no lead";
+  QString vision_txt = vision_lead ? QString("CAMERA %1 m").arg(vision_d, 0, 'f', 1) : "CAMERA no lead";
+  QString diff_txt = (radar_lead && vision_lead) ? QString("DIFF   %1 m").arg(lead.getDRel() - vision_d, 0, 'f', 1)
+                                                 : "DIFF   --";
+
+  const int w = 560, line_h = 58, pad = 20;
+  const QRect box(surface_rect.right() - w - 30, surface_rect.bottom() - (3 * line_h + 2 * pad) - 30,
+                  w, 3 * line_h + 2 * pad);
+  painter.save();
+  painter.setPen(Qt::NoPen);
+  painter.setBrush(QColor(0, 0, 0, 150));
+  painter.drawRoundedRect(box, 20, 20);
+  painter.setFont(InterFont(44, QFont::DemiBold));
+  const QColor radar_color = radar_fault || !radar_alive ? QColor(255, 80, 80) : QColor(255, 255, 255);
+  const QString lines[] = {radar_txt, vision_txt, diff_txt};
+  const QColor colors[] = {radar_color, QColor(255, 255, 255), QColor(255, 220, 90)};
+  for (int i = 0; i < 3; ++i) {
+    painter.setPen(colors[i]);
+    painter.drawText(QRect(box.left() + pad, box.top() + pad + i * line_h, w - 2 * pad, line_h),
+                     Qt::AlignLeft | Qt::AlignVCenter, lines[i]);
+  }
   painter.restore();
 }
 
