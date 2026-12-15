@@ -83,8 +83,9 @@ void ModelRenderer::drawRadarVisionPanel(QPainter &painter, const cereal::RadarS
                                                  : "DIFF   --";
 
   const int w = 560, line_h = 58, pad = 20;
-  const QRect box(surface_rect.right() - w - 30, surface_rect.bottom() - (3 * line_h + 2 * pad) - 30,
-                  w, 3 * line_h + 2 * pad);
+  // Left side, under the MAX speed box (top-left, y 45-249) and above the driver monitoring icon (bottom-left):
+  // the Town Ace driver sits on the left, so this is where the eyes go first.
+  const QRect box(surface_rect.left() + 60, surface_rect.top() + 290, w, 3 * line_h + 2 * pad);
   painter.save();
   painter.setPen(Qt::NoPen);
   painter.setBrush(QColor(0, 0, 0, 150));
