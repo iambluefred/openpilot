@@ -151,6 +151,11 @@ class CarSpecificEvents:
       if self.low_speed_alert:
         events.add(EventName.belowSteerSpeed)
 
+    elif self.CP.brand == 'daihatsu':
+      # Town Ace (Fred 2026-12-15): the lever's "2" position (TRANSMISSION.GEAR 0x10, carstate reports it as
+      # low) is a normal forward driving position, so it must not raise wrongGear.
+      events = self.create_common_events(CS, CS_prev, extra_gears=[GearShifter.low])
+
     else:
       events = self.create_common_events(CS, CS_prev)
 
