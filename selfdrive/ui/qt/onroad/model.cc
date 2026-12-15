@@ -82,7 +82,7 @@ void ModelRenderer::drawRadarVisionPanel(QPainter &painter, const cereal::RadarS
   QString diff_txt = (radar_lead && vision_lead) ? QString("DIFF   %1 m").arg(lead.getDRel() - vision_d, 0, 'f', 1)
                                                  : "DIFF   --";
 
-  const int w = 560, line_h = 58, pad = 20;
+  const int w = 760, line_h = 78, pad = 22;
   // Left side, under the MAX speed box (top-left, y 45-249) and above the driver monitoring icon (bottom-left):
   // the Town Ace driver sits on the left, so this is where the eyes go first.
   const QRect box(surface_rect.left() + 60, surface_rect.top() + 290, w, 3 * line_h + 2 * pad);
@@ -90,7 +90,7 @@ void ModelRenderer::drawRadarVisionPanel(QPainter &painter, const cereal::RadarS
   painter.setPen(Qt::NoPen);
   painter.setBrush(QColor(0, 0, 0, 150));
   painter.drawRoundedRect(box, 20, 20);
-  painter.setFont(InterFont(44, QFont::DemiBold));
+  painter.setFont(InterFont(60, QFont::DemiBold));
   const QColor radar_color = radar_fault || !radar_alive ? QColor(255, 80, 80) : QColor(255, 255, 255);
   const QString lines[] = {radar_txt, vision_txt, diff_txt};
   const QColor colors[] = {radar_color, QColor(255, 255, 255), QColor(255, 220, 90)};
