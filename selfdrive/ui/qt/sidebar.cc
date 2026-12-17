@@ -2,6 +2,7 @@
 
 #include <QMouseEvent>
 
+#include "common/params.h"
 #include "selfdrive/ui/qt/util.h"
 
 void Sidebar::drawMetric(QPainter &p, const QPair<QString, QString> &label, QColor c, int y) {
@@ -28,6 +29,7 @@ Sidebar::Sidebar(QWidget *parent) : QFrame(parent), onroad(false), flag_pressed(
   home_img = loadPixmap("../assets/images/button_home.png", home_btn.size());
   flag_img = loadPixmap("../assets/images/button_flag.png", home_btn.size());
   settings_img = loadPixmap("../assets/images/button_settings.png", settings_btn.size(), Qt::IgnoreAspectRatio);
+  mic_img = loadPixmap("../assets/icons/microphone.png", QSize(30, 30));
 
   connect(this, &Sidebar::valueChanged, [=] { update(); });
 
@@ -44,6 +46,9 @@ void Sidebar::mousePressEvent(QMouseEvent *event) {
   if (onroad && home_btn.contains(event->pos())) {
     flag_pressed = true;
     update();
+  } else if (recording_audio && mic_btn.contains(event->pos())) {
+    mic_pressed = true;
+    update();
   } else if (settings_btn.contains(event->pos())) {
     settings_pressed = true;
     update();
@@ -51,11 +56,13 @@ void Sidebar::mousePressEvent(QMouseEvent *event) {
 }
 
 void Sidebar::mouseReleaseEvent(QMouseEvent *event) {
-  if (flag_pressed || settings_pressed) {
-    flag_pressed = settings_pressed = false;
+  if (flag_pressed || settings_pressed || mic_pressed) {
+    flag_pressed = settings_pressed = mic_pressed = false;
     update();
   }
-  if (onroad && home_btn.contains(event->pos())) {
+  if (recording_audio && mic_btn.contains(event->pos())) {
+    emit openSettings(2, "RecordAudio");  // Toggles panel
+  } else if (onroad && home_btn.contains(event->pos())) {
     MessageBuilder msg;
     msg.initEvent().initUserFlag();
     pm->send("userFlag", msg);
@@ -66,6 +73,8 @@ void Sidebar::mouseReleaseEvent(QMouseEvent *event) {
 
 void Sidebar::offroadTransition(bool offroad) {
   onroad = !offroad;
+  // loggerd reads RecordAudio when it starts (each drive), so checking it here matches what is recorded
+  recording_audio = onroad && Params().getBool("RecordAudio");
   update();
 }
 
@@ -135,6 +144,17 @@ void Sidebar::paintEvent(QPaintEvent *event) {
   p.setPen(QColor(0xff, 0xff, 0xff));
   const QRect r = QRect(58, 247, width() - 100, 50);
   p.drawText(r, Qt::AlignLeft | Qt::AlignVCenter, net_type);
+
+  // recording audio: red badge with a microphone, tap to open the toggle
+  if (recording_audio) {
+    p.setPen(Qt::NoPen);
+    p.setBrush(danger_color);
+    p.setOpacity(mic_pressed ? 0.65 : 1.0);
+    p.drawRoundedRect(mic_btn, mic_btn.height() / 2, mic_btn.height() / 2);
+    p.drawPixmap(mic_btn.x() + (mic_btn.width() - mic_img.width()) / 2,
+                 mic_btn.y() + (mic_btn.height() - mic_img.height()) / 2, mic_img);
+    p.setOpacity(1.0);
+  }
 
   // metrics
   drawMetric(p, temp_status.first, temp_status.second, 338);
