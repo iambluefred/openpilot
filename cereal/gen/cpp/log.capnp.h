@@ -617,6 +617,15 @@ CAPNP_DECLARE_SCHEMA(be09e615b2507e26);
 CAPNP_DECLARE_SCHEMA(cf9aeab355dd85f0);
 CAPNP_DECLARE_SCHEMA(f585f6ba1d678656);
 CAPNP_DECLARE_SCHEMA(fe346a9de48d9b50);
+CAPNP_DECLARE_SCHEMA(98dfdb22c44df8d4);
+CAPNP_DECLARE_SCHEMA(9624c5ebffc17eac);
+enum class Status_9624c5ebffc17eac: uint16_t {
+  UNESTIMATED,
+  ESTIMATED,
+  INVALID,
+};
+CAPNP_DECLARE_ENUM(Status, 9624c5ebffc17eac);
+CAPNP_DECLARE_SCHEMA(a4e671db37b8ade5);
 CAPNP_DECLARE_SCHEMA(dc24138990726023);
 CAPNP_DECLARE_SCHEMA(8795cd2944faeab6);
 CAPNP_DECLARE_SCHEMA(d314cfd957229c11);
@@ -2664,6 +2673,38 @@ struct UserFlag {
   };
 };
 
+struct LateralDelay {
+  LateralDelay() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+  typedef ::capnp::schemas::Status_9624c5ebffc17eac Status;
+
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(98dfdb22c44df8d4, 3, 1)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct AudioData {
+  AudioData() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(a4e671db37b8ade5, 1, 1)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
 struct Microphone {
   Microphone() = delete;
 
@@ -2845,6 +2886,8 @@ struct Event {
     CUSTOM_RESERVED17,
     CUSTOM_RESERVED18,
     CUSTOM_RESERVED19,
+    LATERAL_DELAY,
+    RAW_AUDIO_DATA,
   };
 
   struct _capnpPrivate {
@@ -20543,6 +20586,209 @@ private:
 };
 #endif  // !CAPNP_LITE
 
+class LateralDelay::Reader {
+public:
+  typedef LateralDelay Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+  inline float getLateralDelay() const;
+
+  inline  ::int32_t getValidBlocks() const;
+
+  inline  ::cereal::LateralDelay::Status getStatus() const;
+
+  inline float getLateralDelayEstimate() const;
+
+  inline bool hasPoints() const;
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getPoints() const;
+
+  inline float getLateralDelayEstimateStd() const;
+
+  inline  ::int8_t getCalPerc() const;
+
+  inline  ::int32_t getVersion() const;
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class LateralDelay::Builder {
+public:
+  typedef LateralDelay Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+  inline float getLateralDelay();
+  inline void setLateralDelay(float value);
+
+  inline  ::int32_t getValidBlocks();
+  inline void setValidBlocks( ::int32_t value);
+
+  inline  ::cereal::LateralDelay::Status getStatus();
+  inline void setStatus( ::cereal::LateralDelay::Status value);
+
+  inline float getLateralDelayEstimate();
+  inline void setLateralDelayEstimate(float value);
+
+  inline bool hasPoints();
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getPoints();
+  inline void setPoints( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
+  inline void setPoints(::kj::ArrayPtr<const float> value);
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initPoints(unsigned int size);
+  inline void adoptPoints(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
+  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownPoints();
+
+  inline float getLateralDelayEstimateStd();
+  inline void setLateralDelayEstimateStd(float value);
+
+  inline  ::int8_t getCalPerc();
+  inline void setCalPerc( ::int8_t value);
+
+  inline  ::int32_t getVersion();
+  inline void setVersion( ::int32_t value);
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class LateralDelay::Pipeline {
+public:
+  typedef LateralDelay Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class AudioData::Reader {
+public:
+  typedef AudioData Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+  inline bool hasData() const;
+  inline  ::capnp::Data::Reader getData() const;
+
+  inline  ::uint32_t getSampleRate() const;
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class AudioData::Builder {
+public:
+  typedef AudioData Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+  inline bool hasData();
+  inline  ::capnp::Data::Builder getData();
+  inline void setData( ::capnp::Data::Reader value);
+  inline  ::capnp::Data::Builder initData(unsigned int size);
+  inline void adoptData(::capnp::Orphan< ::capnp::Data>&& value);
+  inline ::capnp::Orphan< ::capnp::Data> disownData();
+
+  inline  ::uint32_t getSampleRate();
+  inline void setSampleRate( ::uint32_t value);
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class AudioData::Pipeline {
+public:
+  typedef AudioData Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
 class Microphone::Reader {
 public:
   typedef Microphone Reads;
@@ -21327,6 +21573,14 @@ public:
   inline bool isCustomReserved19() const;
   inline bool hasCustomReserved19() const;
   inline  ::cereal::CustomReserved19::Reader getCustomReserved19() const;
+
+  inline bool isLateralDelay() const;
+  inline bool hasLateralDelay() const;
+  inline  ::cereal::LateralDelay::Reader getLateralDelay() const;
+
+  inline bool isRawAudioData() const;
+  inline bool hasRawAudioData() const;
+  inline  ::cereal::AudioData::Reader getRawAudioData() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -22514,6 +22768,22 @@ public:
   inline  ::cereal::CustomReserved19::Builder initCustomReserved19();
   inline void adoptCustomReserved19(::capnp::Orphan< ::cereal::CustomReserved19>&& value);
   inline ::capnp::Orphan< ::cereal::CustomReserved19> disownCustomReserved19();
+
+  inline bool isLateralDelay();
+  inline bool hasLateralDelay();
+  inline  ::cereal::LateralDelay::Builder getLateralDelay();
+  inline void setLateralDelay( ::cereal::LateralDelay::Reader value);
+  inline  ::cereal::LateralDelay::Builder initLateralDelay();
+  inline void adoptLateralDelay(::capnp::Orphan< ::cereal::LateralDelay>&& value);
+  inline ::capnp::Orphan< ::cereal::LateralDelay> disownLateralDelay();
+
+  inline bool isRawAudioData();
+  inline bool hasRawAudioData();
+  inline  ::cereal::AudioData::Builder getRawAudioData();
+  inline void setRawAudioData( ::cereal::AudioData::Reader value);
+  inline  ::cereal::AudioData::Builder initRawAudioData();
+  inline void adoptRawAudioData(::capnp::Orphan< ::cereal::AudioData>&& value);
+  inline ::capnp::Orphan< ::cereal::AudioData> disownRawAudioData();
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -50572,6 +50842,190 @@ inline ::capnp::Orphan< ::capnp::Text> DebugAlert::Builder::disownAlertText2() {
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
 
+inline float LateralDelay::Reader::getLateralDelay() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
+}
+
+inline float LateralDelay::Builder::getLateralDelay() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setLateralDelay(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
+}
+
+inline  ::int32_t LateralDelay::Reader::getValidBlocks() const {
+  return _reader.getDataField< ::int32_t>(
+      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
+}
+
+inline  ::int32_t LateralDelay::Builder::getValidBlocks() {
+  return _builder.getDataField< ::int32_t>(
+      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setValidBlocks( ::int32_t value) {
+  _builder.setDataField< ::int32_t>(
+      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
+}
+
+inline  ::cereal::LateralDelay::Status LateralDelay::Reader::getStatus() const {
+  return _reader.getDataField< ::cereal::LateralDelay::Status>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS);
+}
+
+inline  ::cereal::LateralDelay::Status LateralDelay::Builder::getStatus() {
+  return _builder.getDataField< ::cereal::LateralDelay::Status>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setStatus( ::cereal::LateralDelay::Status value) {
+  _builder.setDataField< ::cereal::LateralDelay::Status>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
+}
+
+inline float LateralDelay::Reader::getLateralDelayEstimate() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
+}
+
+inline float LateralDelay::Builder::getLateralDelayEstimate() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setLateralDelayEstimate(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool LateralDelay::Reader::hasPoints() const {
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool LateralDelay::Builder::hasPoints() {
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader LateralDelay::Reader::getPoints() const {
+  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder LateralDelay::Builder::getPoints() {
+  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void LateralDelay::Builder::setPoints( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
+  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline void LateralDelay::Builder::setPoints(::kj::ArrayPtr<const float> value) {
+  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder LateralDelay::Builder::initPoints(unsigned int size) {
+  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+}
+inline void LateralDelay::Builder::adoptPoints(
+    ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
+  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> LateralDelay::Builder::disownPoints() {
+  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline float LateralDelay::Reader::getLateralDelayEstimateStd() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS);
+}
+
+inline float LateralDelay::Builder::getLateralDelayEstimateStd() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setLateralDelayEstimateStd(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
+}
+
+inline  ::int8_t LateralDelay::Reader::getCalPerc() const {
+  return _reader.getDataField< ::int8_t>(
+      ::capnp::bounded<10>() * ::capnp::ELEMENTS);
+}
+
+inline  ::int8_t LateralDelay::Builder::getCalPerc() {
+  return _builder.getDataField< ::int8_t>(
+      ::capnp::bounded<10>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setCalPerc( ::int8_t value) {
+  _builder.setDataField< ::int8_t>(
+      ::capnp::bounded<10>() * ::capnp::ELEMENTS, value);
+}
+
+inline  ::int32_t LateralDelay::Reader::getVersion() const {
+  return _reader.getDataField< ::int32_t>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS);
+}
+
+inline  ::int32_t LateralDelay::Builder::getVersion() {
+  return _builder.getDataField< ::int32_t>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS);
+}
+inline void LateralDelay::Builder::setVersion( ::int32_t value) {
+  _builder.setDataField< ::int32_t>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool AudioData::Reader::hasData() const {
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool AudioData::Builder::hasData() {
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::capnp::Data::Reader AudioData::Reader::getData() const {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::capnp::Data::Builder AudioData::Builder::getData() {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void AudioData::Builder::setData( ::capnp::Data::Reader value) {
+  ::capnp::_::PointerHelpers< ::capnp::Data>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::capnp::Data::Builder AudioData::Builder::initData(unsigned int size) {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+}
+inline void AudioData::Builder::adoptData(
+    ::capnp::Orphan< ::capnp::Data>&& value) {
+  ::capnp::_::PointerHelpers< ::capnp::Data>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::capnp::Data> AudioData::Builder::disownData() {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline  ::uint32_t AudioData::Reader::getSampleRate() const {
+  return _reader.getDataField< ::uint32_t>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
+}
+
+inline  ::uint32_t AudioData::Builder::getSampleRate() {
+  return _builder.getDataField< ::uint32_t>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
+}
+inline void AudioData::Builder::setSampleRate( ::uint32_t value) {
+  _builder.setDataField< ::uint32_t>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
+}
+
 inline float Microphone::Reader::getSoundPressure() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
@@ -58508,6 +58962,114 @@ inline ::capnp::Orphan< ::cereal::CustomReserved19> Event::Builder::disownCustom
   KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED19),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isLateralDelay() const {
+  return which() == Event::LATERAL_DELAY;
+}
+inline bool Event::Builder::isLateralDelay() {
+  return which() == Event::LATERAL_DELAY;
+}
+inline bool Event::Reader::hasLateralDelay() const {
+  if (which() != Event::LATERAL_DELAY) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasLateralDelay() {
+  if (which() != Event::LATERAL_DELAY) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::LateralDelay::Reader Event::Reader::getLateralDelay() const {
+  KJ_IREQUIRE((which() == Event::LATERAL_DELAY),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::LateralDelay>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::LateralDelay::Builder Event::Builder::getLateralDelay() {
+  KJ_IREQUIRE((which() == Event::LATERAL_DELAY),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::LateralDelay>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setLateralDelay( ::cereal::LateralDelay::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::LATERAL_DELAY);
+  ::capnp::_::PointerHelpers< ::cereal::LateralDelay>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::LateralDelay::Builder Event::Builder::initLateralDelay() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::LATERAL_DELAY);
+  return ::capnp::_::PointerHelpers< ::cereal::LateralDelay>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptLateralDelay(
+    ::capnp::Orphan< ::cereal::LateralDelay>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::LATERAL_DELAY);
+  ::capnp::_::PointerHelpers< ::cereal::LateralDelay>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::LateralDelay> Event::Builder::disownLateralDelay() {
+  KJ_IREQUIRE((which() == Event::LATERAL_DELAY),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::LateralDelay>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isRawAudioData() const {
+  return which() == Event::RAW_AUDIO_DATA;
+}
+inline bool Event::Builder::isRawAudioData() {
+  return which() == Event::RAW_AUDIO_DATA;
+}
+inline bool Event::Reader::hasRawAudioData() const {
+  if (which() != Event::RAW_AUDIO_DATA) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasRawAudioData() {
+  if (which() != Event::RAW_AUDIO_DATA) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::AudioData::Reader Event::Reader::getRawAudioData() const {
+  KJ_IREQUIRE((which() == Event::RAW_AUDIO_DATA),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::AudioData>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::AudioData::Builder Event::Builder::getRawAudioData() {
+  KJ_IREQUIRE((which() == Event::RAW_AUDIO_DATA),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::AudioData>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setRawAudioData( ::cereal::AudioData::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RAW_AUDIO_DATA);
+  ::capnp::_::PointerHelpers< ::cereal::AudioData>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::AudioData::Builder Event::Builder::initRawAudioData() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RAW_AUDIO_DATA);
+  return ::capnp::_::PointerHelpers< ::cereal::AudioData>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptRawAudioData(
+    ::capnp::Orphan< ::cereal::AudioData>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RAW_AUDIO_DATA);
+  ::capnp::_::PointerHelpers< ::cereal::AudioData>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::AudioData> Event::Builder::disownRawAudioData() {
+  KJ_IREQUIRE((which() == Event::RAW_AUDIO_DATA),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::AudioData>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 

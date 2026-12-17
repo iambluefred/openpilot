@@ -66,6 +66,7 @@ static std::map<std::string, service> services = {
   { "qRoadEncodeIdx", {"qRoadEncodeIdx", false, 20, -1}},
   { "userFlag", {"userFlag", true, 0, 1}},
   { "microphone", {"microphone", true, 10, 10}},
+  { "rawAudioData", {"rawAudioData", false, 20, -1}},
   { "uiDebug", {"uiDebug", true, 0, 1}},
   { "testJoystick", {"testJoystick", true, 0, -1}},
   { "alertDebug", {"alertDebug", true, 20, 5}},

@@ -58,7 +58,7 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
     {
       "RecordAudio",
       tr("Record Microphone Audio"),
-      tr("Record the cabin microphone while driving. The audio is stored in the rlog and as the sound track of qcamera.ts. Takes effect from the next drive."),
+      tr("Record the cabin microphone while driving (on by default). The audio is stored in the rlog and as the sound track of qcamera.ts. Takes effect from the next drive."),
       "../assets/offroad/icon_monitoring.png",
     },
     {

@@ -39,6 +39,7 @@ def manager_init() -> None:
     ("HasAcceptedTerms", "0"),
     ("LanguageSetting", "main_en"),
     ("OpenpilotEnabledToggle", "1"),
+    ("RecordAudio", "1"),  # Town Ace: record the cabin microphone by default (Fred 2026-12-17)
     ("LongitudinalPersonality", str(log.LongitudinalPersonality.standard)),
   ]
 
