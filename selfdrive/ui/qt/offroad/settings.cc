@@ -56,6 +56,12 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       "../assets/offroad/icon_monitoring.png",
     },
     {
+      "RecordAudio",
+      tr("Record Microphone Audio"),
+      tr("Record the cabin microphone while driving. The audio is stored in the rlog and as the sound track of qcamera.ts. Takes effect from the next drive."),
+      "../assets/offroad/icon_monitoring.png",
+    },
+    {
       "IsMetric",
       tr("Use Metric System"),
       tr("Display speed in km/h instead of mph."),

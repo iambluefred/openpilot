@@ -2443,6 +2443,29 @@ struct DebugAlert {
 struct UserFlag {
 }
 
+struct LateralDelay @0x98dfdb22c44df8d4 {
+  lateralDelay @0 :Float32;
+  validBlocks @1 :Int32;
+  status @2 :Status;
+
+  lateralDelayEstimate @3 :Float32;
+  lateralDelayEstimateStd @5 :Float32;
+  points @4 :List(Float32);
+  calPerc @6 :Int8;
+  version @7 :Int32;
+
+  enum Status {
+    unestimated @0;
+    estimated @1;
+    invalid @2;
+  }
+}
+
+struct AudioData {
+  data @0 :Data;
+  sampleRate @1 :UInt32;
+}
+
 struct Microphone {
   soundPressure @0 :Float32;
 
@@ -2596,6 +2619,10 @@ struct Event {
     customReserved17 @143 :Custom.CustomReserved17;
     customReserved18 @144 :Custom.CustomReserved18;
     customReserved19 @145 :Custom.CustomReserved19;
+
+    # ported from upstream openpilot with the same ordinals (Town Ace fork, 2026-12-17)
+    lateralDelay @146 :LateralDelay;
+    rawAudioData @147 :AudioData;
 
     # *********** legacy + deprecated ***********
     model @9 :Legacy.ModelData; # TODO: rename modelV2 and mark this as deprecated
