@@ -77,6 +77,10 @@ class TogglesLayoutMici(NavScroller):
     self._lane_change_toggle = BigToggle("blinker lane change",
                                          initial_state=zss_flags.get_bool(zss_flags.LANE_CHANGE_ENABLED),
                                          toggle_callback=lambda state: zss_flags.put_bool(zss_flags.LANE_CHANGE_ENABLED, state))
+    # op0.11.2-zss: use the Zorro Steering Sensor, default ON. Used from the next car start
+    self._zss_toggle = BigToggle("ZSS steering sensor",
+                                 initial_state=zss_flags.get_bool(zss_flags.ZSS_ENABLED, default=True),
+                                 toggle_callback=lambda state: zss_flags.put_bool(zss_flags.ZSS_ENABLED, state))
     self._egpu_power_toggle = EgpuPowerToggle()  # op0.11.2-zss
     always_on_dm_toggle = BigParamControl("always-on driver monitor", "AlwaysOnDM")
     record_front = BigParamControl("record & upload cabin camera", "RecordFront", toggle_callback=restart_needed_callback)
@@ -90,6 +94,7 @@ class TogglesLayoutMici(NavScroller):
       is_metric_toggle,
       ldw_toggle,
       self._lane_change_toggle,
+      self._zss_toggle,
       self._egpu_power_toggle,
       always_on_dm_toggle,
       record_front,
@@ -113,6 +118,7 @@ class TogglesLayoutMici(NavScroller):
     record_mic.set_enabled(lambda: not ui_state.engaged)
     self._lane_change_toggle.set_enabled(lambda: not ui_state.engaged)  # op0.11.2-zss: no change while engaged
     self._aem_toggle.set_enabled(lambda: not ui_state.engaged)          # op0.11.2-zss: no change while engaged
+    self._zss_toggle.set_enabled(lambda: not ui_state.engaged)          # op0.11.2-zss: used from the next car start
     self._egpu_power_toggle.set_enabled(lambda: not ui_state.engaged)   # op0.11.2-zss: used from the next drive
 
     if ui_state.params.get_bool("ShowDebugInfo"):
@@ -156,6 +162,7 @@ class TogglesLayoutMici(NavScroller):
       item.set_checked(ui_state.params.get_bool(key))
     self._lane_change_toggle.set_checked(zss_flags.get_bool(zss_flags.LANE_CHANGE_ENABLED))  # op0.11.2-zss
     self._aem_toggle.set_checked(zss_flags.get_bool(zss_flags.AEM_ENABLED, default=True))   # op0.11.2-zss
+    self._zss_toggle.set_checked(zss_flags.get_bool(zss_flags.ZSS_ENABLED, default=True))   # op0.11.2-zss
     self._egpu_power_toggle.load()                                                          # op0.11.2-zss
 
   def _on_experimental_mode(self, state: bool):

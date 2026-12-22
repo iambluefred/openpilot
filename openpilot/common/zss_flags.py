@@ -11,6 +11,7 @@ BASE_DIR = "/data/personal_settings" if os.path.isdir("/data") else os.path.expa
 
 LANE_CHANGE_ENABLED = "LaneChangeEnabled"  # blinker lane change, default OFF
 AEM_ENABLED = "AEMEnabled"                 # Adaptive Experimental Mode, default ON (get_bool(..., default=True))
+ZSS_ENABLED = "ZSSEnabled"                 # Zorro Steering Sensor, default ON (get_bool(..., default=True)), read by card at car start
 EGPU_POWER_LIMIT = "EgpuPowerLimitW"       # DIY eGPU power limit in W, "0" = no limit, default "60" (read by modeld)
 
 
