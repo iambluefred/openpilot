@@ -141,7 +141,9 @@ class MiciHomeLayout(Widget):
     self._experimental_icon = IconWidget("icons_mici/experimental_mode.png", (48, 48))
     self._egpu_icon = IconWidget("icons_mici/egpu_green.png", (50, 37))
     self._egpu_icon_gray = IconWidget("icons_mici/egpu_gray.png", (50, 37))
-    self._mic_icon = IconWidget("icons_mici/microphone.png", (32, 46))
+    # op0.11.2-zss: red while recording mic audio, white when not recording
+    self._mic_icon_red = IconWidget("icons_mici/microphone_red.png", (32, 46))
+    self._mic_icon_white = IconWidget("icons_mici/microphone_white.png", (32, 46), opacity=0.9)
     self._body_icon = IconWidget("icons_mici/body.png", (54, 37))
 
     self._alerts_pill = AlertsPill()
@@ -153,7 +155,8 @@ class MiciHomeLayout(Widget):
       self._egpu_icon,
       self._egpu_icon_gray,
       self._body_icon,
-      self._mic_icon,
+      self._mic_icon_red,
+      self._mic_icon_white,
     ], spacing=18)
 
     self._openpilot_label = UnifiedLabel("openpilot", font_size=96, font_weight=FontWeight.DISPLAY, max_width=480, wrap_text=False)
@@ -250,7 +253,8 @@ class MiciHomeLayout(Widget):
     self._experimental_icon.set_visible(ui_state.experimental_mode)
     self._egpu_icon.set_visible(ui_state.sm["deviceState"].chestnutPresent and ui_state.usbgpu_compiled)
     self._egpu_icon_gray.set_visible(ui_state.sm["deviceState"].chestnutPresent and not ui_state.usbgpu_compiled)
-    self._mic_icon.set_visible(ui_state.recording_audio)
+    self._mic_icon_red.set_visible(ui_state.recording_audio)
+    self._mic_icon_white.set_visible(not ui_state.recording_audio)
     self._body_icon.set_visible(bool(ui_state.is_body))
 
     footer_rect = rl.Rectangle(self.rect.x + HOME_PADDING, self.rect.y + self.rect.height - 48, self.rect.width - HOME_PADDING, 48)
