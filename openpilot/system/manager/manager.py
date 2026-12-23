@@ -38,6 +38,11 @@ def manager_init() -> None:
   if params.get_bool("RecordFrontLock"):
     params.put_bool("RecordFront", True, block=True)
 
+  # op0.11.2-zss: mic recording default ON. Only when never set, so an OFF from the UI toggle is kept.
+  # Set here because the default in params_keys.h is compiled into the prebuilt binaries
+  if params.get("RecordAudio") is None:
+    params.put_bool("RecordAudio", True, block=True)
+
   # set unset params to their default value
   for k in params.all_keys():
     default_value = params.get_default_value(k)
