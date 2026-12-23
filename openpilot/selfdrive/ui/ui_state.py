@@ -5,6 +5,7 @@ from collections.abc import Callable
 from enum import Enum
 from openpilot.cereal import messaging, log
 from opendbc.car.structs import car
+from openpilot.common import addon_status
 from openpilot.common.filter_simple import FirstOrderFilter
 from openpilot.common.params import Params
 from openpilot.common.realtime import drop_realtime
@@ -84,6 +85,7 @@ class UIState:
     self.started: bool = False
     self.ignition: bool = False
     self.recording_audio: bool = False
+    self.zss_status, self.sdsu_status = addon_status.OFF, addon_status.OFF  # op0.11.2-zss
     self.panda_type: log.PandaState.PandaType = log.PandaState.PandaType.unknown
     self.personality: log.LongitudinalPersonality = log.LongitudinalPersonality.standard
     self.has_longitudinal_control: bool = False
@@ -204,6 +206,7 @@ class UIState:
         self.has_longitudinal_control = self.CP.openpilotLongitudinalControl
 
     self.recording_audio = self.params.get_bool("RecordAudio") and self.started
+    self.zss_status, self.sdsu_status = addon_status.read() if self.started else (addon_status.OFF, addon_status.OFF)  # op0.11.2-zss
     self.is_metric = self.params.get_bool("IsMetric")
     self.always_on_dm = self.params.get_bool("AlwaysOnDM")
     self.experimental_mode = self.params.get_bool("ExperimentalMode")

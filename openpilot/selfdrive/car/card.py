@@ -8,7 +8,7 @@ import openpilot.cereal.messaging as messaging
 from openpilot.cereal import log
 from opendbc.car.structs import car
 
-from openpilot.common import zss_flags
+from openpilot.common import addon_status, zss_flags
 from openpilot.common.params import Params
 from openpilot.common.realtime import config_realtime_process, Priority, Ratekeeper
 from openpilot.common.swaglog import cloudlog, ForwardingHandler
@@ -70,6 +70,7 @@ class Car:
     self.pm = messaging.PubMaster(['sendcan', 'carState', 'carParams', 'carOutput', 'radarTracks'])
 
     self.can_rcv_cum_timeout_counter = 0
+    self.addon_monitor: addon_status.AddonMonitor | None = None  # op0.11.2-zss
 
     self.CC_prev = car.CarControl.new_message()
     self.CS_prev = car.CarState.new_message()
@@ -104,6 +105,10 @@ class Car:
       cloudlog.warning(f"ZSS: toggle {'on' if zss_enabled else 'off'}")
       self.CI = get_car(*self.can_callbacks, obd_callback(self.params), alpha_long_allowed, is_release, cached_params,
                         zss_enabled=zss_enabled)
+      try:  # op0.11.2-zss: display only, see update_addon_status
+        self.addon_monitor = addon_status.AddonMonitor(self.CI, zss_enabled)
+      except Exception:
+        cloudlog.exception("addon status failed to start, icons off until the next car start")
       self.RI = interfaces[self.CI.CP.carFingerprint].RadarInterface(self.CI.CP)
       self.CP = self.CI.CP
 
@@ -170,6 +175,7 @@ class Car:
 
     # Update carState from CAN
     CS = self.CI.update(can_list)
+    self.update_addon_status()
 
     # Update radar tracks from CAN
     RD: structs.RadarDataT | None = self.RI.update(can_list)
@@ -195,6 +201,18 @@ class Car:
     CS.vCruiseCluster = float(self.v_cruise_helper.v_cruise_cluster_kph)
 
     return CS, RD
+
+  def update_addon_status(self):
+    # op0.11.2-zss: ZSS / sDSU icons on the home screen. Display only, so an error here must never stop card
+    if self.addon_monitor is None:
+      return
+    try:
+      changed = self.addon_monitor.update()
+      if changed is not None:
+        cloudlog.warning(f"addon status: ZSS {changed[0]}, sDSU {changed[1]}")
+    except Exception:
+      cloudlog.exception("addon status failed, icons off until the next car start")
+      self.addon_monitor = None
 
   def state_publish(self, CS: car.CarState, RD: structs.RadarDataT | None):
     """carState and carParams publish loop"""
