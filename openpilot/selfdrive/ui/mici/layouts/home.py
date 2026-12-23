@@ -4,6 +4,7 @@ import time
 from openpilot.cereal import log
 import pyray as rl
 from collections.abc import Callable
+from opendbc.car.toyota.values import ToyotaFlags
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.layouts import HBoxLayout
 from openpilot.system.ui.widgets.icon_widget import IconWidget
@@ -141,6 +142,9 @@ class MiciHomeLayout(Widget):
     self._experimental_icon = IconWidget("icons_mici/experimental_mode.png", (48, 48))
     self._egpu_icon = IconWidget("icons_mici/egpu_green.png", (50, 37))
     self._egpu_icon_gray = IconWidget("icons_mici/egpu_gray.png", (50, 37))
+    # op0.11.2-zss: yellow when openpilot was started with ZSS, white when not
+    self._zss_icon_yellow = IconWidget("icons_mici/zss_yellow.png", (48, 48))
+    self._zss_icon_white = IconWidget("icons_mici/zss_white.png", (48, 48), opacity=0.9)
     # op0.11.2-zss: red while recording mic audio, white when not recording
     self._mic_icon_red = IconWidget("icons_mici/microphone_red.png", (32, 46))
     self._mic_icon_white = IconWidget("icons_mici/microphone_white.png", (32, 46), opacity=0.9)
@@ -155,6 +159,8 @@ class MiciHomeLayout(Widget):
       self._egpu_icon,
       self._egpu_icon_gray,
       self._body_icon,
+      self._zss_icon_yellow,
+      self._zss_icon_white,
       self._mic_icon_red,
       self._mic_icon_white,
     ], spacing=18)
@@ -201,6 +207,15 @@ class MiciHomeLayout(Widget):
       elif self._on_settings_click:
         self._on_settings_click()
     self._did_long_press = False
+
+  @staticmethod
+  def _zss_in_use() -> bool:
+    # op0.11.2-zss: decided once at car start (ZSS found on CAN and the toggle is ON), only trust carParams from this drive.
+    # Not a live health check: zss.py falling back to the stock angle does not change this
+    if not ui_state.started or ui_state.sm.recv_frame["carParams"] < ui_state.started_frame:
+      return False
+    CP = ui_state.sm["carParams"]
+    return CP.brand == "toyota" and bool(CP.flags & ToyotaFlags.ZSS)
 
   def _get_version_text(self) -> tuple[str, str, str, str] | None:
     version = ui_state.params.get("Version")
@@ -253,6 +268,9 @@ class MiciHomeLayout(Widget):
     self._experimental_icon.set_visible(ui_state.experimental_mode)
     self._egpu_icon.set_visible(ui_state.sm["deviceState"].chestnutPresent and ui_state.usbgpu_compiled)
     self._egpu_icon_gray.set_visible(ui_state.sm["deviceState"].chestnutPresent and not ui_state.usbgpu_compiled)
+    zss_in_use = self._zss_in_use()
+    self._zss_icon_yellow.set_visible(zss_in_use)
+    self._zss_icon_white.set_visible(not zss_in_use and not ui_state.is_body)
     self._mic_icon_red.set_visible(ui_state.recording_audio)
     self._mic_icon_white.set_visible(not ui_state.recording_audio)
     self._body_icon.set_visible(bool(ui_state.is_body))
